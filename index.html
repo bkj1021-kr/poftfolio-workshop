@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="측정으로 증명하는 백엔드 개발자 포트폴리오">
+  <title>백엔드 개발자 포트폴리오</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a href="#about" class="logo">Portfolio<span>.</span></a>
+      <nav>
+        <a href="#about">소개</a>
+        <a href="#projects">프로젝트</a>
+        <a href="#stack">기술 스택</a>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="다크/라이트 모드 전환">◐</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="about" class="hero">
+      <div class="container">
+        <p class="eyebrow"><span class="dot"></span>Backend Developer</p>
+        <h1>안녕하세요.<br>저는 맡은 일에 끝까지 몰입하고 집중하는<br><span class="accent">백엔드 개발자</span>입니다.</h1>
+        <p class="hero-sub">기능 구현에서 멈추지 않고, 테스트와 측정으로 병목을 찾아 개선합니다.</p>
+        <ul class="chips">
+          <li>Java · Spring Boot</li>
+          <li>동시성 제어</li>
+          <li>쿼리 · 성능 최적화</li>
+        </ul>
+        <a href="#projects" class="btn">프로젝트 보러가기 <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+
+    <section id="projects" class="projects">
+      <div class="container">
+        <p class="section-label">Projects</p>
+        <h2 class="section-title">만든 것, 그리고 증명한 것</h2>
+
+        <article class="case">
+          <header class="case-head reveal">
+            <span class="badge">TEAM PROJECT</span>
+            <h3>지출 절약 챌린지</h3>
+            <p class="lead">같은 기간(1, 2, 4주), 같은 상한선으로 모인 사람들이 한 방에서 절약 금액을 겨루는 서비스입니다.
+              사용자가 지출을 직접 입력하지 않고, 모의 결제 서버에서 승인된 결제만 자동으로 기록되어 기록을 꾸미거나 숨길 수 없습니다.</p>
+            <p class="role"><strong>맡은 역할</strong> 팀원 · 방/참여 도메인 백엔드 <em>(방 API 7개, 시작일 스케줄러, 동시성 제어, 캐시)</em></p>
+          </header>
+
+          <!-- 성과를 가장 먼저 -->
+          <div class="bento reveal" aria-label="성과">
+            <div class="tile tile-hero">
+              <span class="tile-label">k6 평균 응답 시간</span>
+              <span class="tile-num">120ms <i>→</i> <b>19ms</b></span>
+              <div class="bars" aria-hidden="true">
+                <div class="bar before"><span style="width:100%">Before 120ms</span></div>
+                <div class="bar after"><span style="width:16%">19ms</span></div>
+              </div>
+            </div>
+            <div class="tile">
+              <span class="tile-label">방 목록 쿼리 수</span>
+              <span class="tile-num">16 <i>→</i> <b>4</b></span>
+              <span class="tile-note">방 개수와 무관하게 고정</span>
+            </div>
+            <div class="tile">
+              <span class="tile-label">처리량</span>
+              <span class="tile-num"><b>약 6배</b></span>
+              <span class="tile-note">N+1 개선 후 k6 측정</span>
+            </div>
+          </div>
+
+          <div class="card-image reveal" aria-label="서비스 이미지 자리">서비스 이미지</div>
+
+          <h4 class="sub-title reveal">구현한 기능</h4>
+          <div class="features reveal">
+            <div class="feature">
+              <span class="ico">01</span>
+              <h5>방 API 7개</h5>
+              <p>방 만들기 · 목록 · 상세 · 참여(초대 코드) · 참여 취소 · 참여자 목록 API 구현</p>
+            </div>
+            <div class="feature">
+              <span class="ico">02</span>
+              <h5>시작일 스케줄러</h5>
+              <p>매일 00:00 실행. 2명 이상이면 시작, 미만이면 자동 삭제</p>
+            </div>
+            <div class="feature">
+              <span class="ico">03</span>
+              <h5>동시성 제어 · 캐시</h5>
+              <p>Redis 분산 락으로 방 참여 동시성 제어, 방 만들기 선택지 Redis 캐시</p>
+            </div>
+          </div>
+
+          <h4 class="sub-title reveal">트러블 슈팅 <small>방 목록 N+1</small></h4>
+          <ol class="flow reveal">
+            <li class="step">
+              <span class="step-tag problem">문제</span>
+              <p>방 5개짜리 목록에 쿼리 16번, 방이 늘수록 증가</p>
+            </li>
+            <li class="step">
+              <span class="step-tag cause">원인</span>
+              <p>방을 응답으로 바꾸는 메서드가 방마다 참여자 수·제외 카테고리·카테고리 이름을 따로 조회 <code>1 + N × 3</code></p>
+            </li>
+            <li class="step">
+              <span class="step-tag solve">해결</span>
+              <p>방 id를 모아 <code>IN + GROUP BY</code>로 한 번에 집계, 컬렉션 fetch join 대신 <code>@BatchSize</code>, 카테고리는 Set으로 모아 한 번 조회</p>
+            </li>
+            <li class="step">
+              <span class="step-tag result">결과</span>
+              <p>쿼리 4번 고정, k6 평균 <b>120ms → 19ms</b></p>
+            </li>
+          </ol>
+
+          <blockquote class="retro reveal">
+            <span class="retro-label">회고</span>
+            기능을 만드는 것도 중요했지만 "정말 막히는지, 정말 빨라졌는지"를 테스트와 측정으로 증명하고 개선하는 과정에서 많이 배웠습니다.
+          </blockquote>
+        </article>
+      </div>
+    </section>
+
+    <section id="stack" class="stack">
+      <div class="container">
+        <p class="section-label">Tech Stack</p>
+        <h2 class="section-title">사용한 기술</h2>
+        <div class="stack-grid reveal">
+          <div><h5>Language · Framework</h5><ul class="tags"><li>Java 21</li><li>Spring Boot 4.2</li><li>Spring Data JPA</li></ul></div>
+          <div><h5>Security</h5><ul class="tags"><li>Spring Security</li><li>OAuth2</li><li>JWT</li></ul></div>
+          <div><h5>Database · Cache</h5><ul class="tags"><li>MySQL 8</li><li>Redis</li></ul></div>
+          <div><h5>Test · Collaboration</h5><ul class="tags"><li>JUnit 5</li><li>Mockito</li><li>k6</li><li>GitHub</li></ul></div>
+        </div>
+        <a href="#about" class="btn btn-ghost">↑ 맨 위로</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // 테마: 저장값 > 시스템 설정
+    const root = document.documentElement;
+    try {
+      const saved = localStorage.getItem('theme');
+      if (saved) root.dataset.theme = saved;
+    } catch (e) {}
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      const dark = root.dataset.theme
+        ? root.dataset.theme === 'dark'
+        : matchMedia('(prefers-color-scheme: dark)').matches;
+      root.dataset.theme = dark ? 'light' : 'dark';
+      try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+    });
+
+    // 스크롤 등장 효과
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+  </script>
+</body>
+</html>
