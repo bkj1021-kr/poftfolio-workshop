@@ -41,17 +41,35 @@
         <p class="section-label">Projects</p>
         <h2 class="section-title">만든 것, 그리고 증명한 것</h2>
 
-        <article class="case">
+        <article class="case" id="project-1">
           <header class="case-head reveal">
             <span class="badge">TEAM PROJECT</span>
             <h3>지출 절약 챌린지</h3>
-            <p class="lead">같은 기간(1, 2, 4주), 같은 상한선으로 모인 사람들이 한 방에서 절약 금액을 겨루는 서비스입니다.
-              사용자가 지출을 직접 입력하지 않고, 모의 결제 서버에서 승인된 결제만 자동으로 기록되어 기록을 꾸미거나 숨길 수 없습니다.</p>
+            <p class="summary">모의 결제 서버의 승인 내역만 자동 기록해, 같은 조건의 사람들이 절약 금액을 겨루는 서비스</p>
             <p class="role"><strong>맡은 역할</strong> 팀원 · 방/참여 도메인 백엔드 <em>(방 API 7개, 시작일 스케줄러, 동시성 제어, 캐시)</em></p>
+            <ul class="mini-metrics" aria-label="핵심 성과">
+              <li><b>120→19ms</b> 평균 응답</li>
+              <li><b>16→4</b> 쿼리 수</li>
+              <li><b>약 6배</b> 처리량</li>
+            </ul>
+            <ul class="tags tags-sm">
+              <li>Java 21</li>
+              <li>Spring Boot</li>
+              <li>Redis</li>
+              <li>MySQL</li>
+            </ul>
+            <button type="button" class="toggle" aria-expanded="false" aria-controls="project-1-body">
+              <span class="toggle-text">자세히 보기</span><span class="toggle-ico" aria-hidden="true">▾</span>
+            </button>
           </header>
 
+          <div class="case-body" id="project-1-body">
+          <div class="case-body-inner">
+          <p class="lead">같은 기간(1, 2, 4주), 같은 상한선으로 모인 사람들이 한 방에서 절약 금액을 겨루는 서비스입니다.
+            사용자가 지출을 직접 입력하지 않고, 모의 결제 서버에서 승인된 결제만 자동으로 기록되어 기록을 꾸미거나 숨길 수 없습니다.</p>
+
           <!-- 성과를 가장 먼저 -->
-          <div class="bento reveal" aria-label="성과">
+          <div class="bento" aria-label="성과">
             <div class="tile tile-hero">
               <span class="tile-label">k6 평균 응답 시간</span>
               <span class="tile-num">120ms <i>→</i> <b>19ms</b></span>
@@ -72,10 +90,21 @@
             </div>
           </div>
 
-          <div class="card-image reveal" aria-label="서비스 이미지 자리">서비스 이미지</div>
+          <figure class="shot">
+            <button type="button" class="shot-btn" data-zoom aria-label="이미지 크게 보기">
+              <img src="images/img-anon.png" alt="지출 절약 챌린지 소개 이미지: 프로그래머스 백엔드 데브코스 13기 2차 팀 프로젝트, 07팀 거지냥이" width="1262" height="702" loading="lazy">
+              <span class="shot-hint" aria-hidden="true">🔍 클릭하여 확대</span>
+            </button>
+            <figcaption>프로그래머스 백엔드 데브코스 13기 · 2차 팀 프로젝트 (07팀 거지냥이)</figcaption>
+          </figure>
 
-          <h4 class="sub-title reveal">구현한 기능</h4>
-          <div class="features reveal">
+          <dialog class="lightbox" id="lightbox" aria-label="이미지 확대">
+            <button type="button" class="lightbox-close" aria-label="닫기">✕</button>
+            <img src="images/img-anon.png" alt="지출 절약 챌린지 소개 이미지 (확대)">
+          </dialog>
+
+          <h4 class="sub-title">구현한 기능</h4>
+          <div class="features">
             <div class="feature">
               <span class="ico">01</span>
               <h5>방 API 7개</h5>
@@ -93,8 +122,8 @@
             </div>
           </div>
 
-          <h4 class="sub-title reveal">트러블 슈팅 <small>방 목록 N+1</small></h4>
-          <ol class="flow reveal">
+          <h4 class="sub-title">트러블 슈팅 <small>방 목록 N+1</small></h4>
+          <ol class="flow">
             <li class="step">
               <span class="step-tag problem">문제</span>
               <p>방 5개짜리 목록에 쿼리 16번, 방이 늘수록 증가</p>
@@ -113,10 +142,12 @@
             </li>
           </ol>
 
-          <blockquote class="retro reveal">
+          <blockquote class="retro">
             <span class="retro-label">회고</span>
             기능을 만드는 것도 중요했지만 "정말 막히는지, 정말 빨라졌는지"를 테스트와 측정으로 증명하고 개선하는 과정에서 많이 배웠습니다.
           </blockquote>
+          </div>
+          </div>
         </article>
       </div>
     </section>
@@ -150,6 +181,23 @@
       root.dataset.theme = dark ? 'light' : 'dark';
       try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
     });
+
+    // 프로젝트 카드 접기/펼치기
+    document.querySelectorAll('.case').forEach((card) => {
+      const btn = card.querySelector('.toggle');
+      const text = btn.querySelector('.toggle-text');
+      btn.addEventListener('click', () => {
+        const open = btn.getAttribute('aria-expanded') !== 'true';
+        btn.setAttribute('aria-expanded', open);
+        card.classList.toggle('open', open);
+        text.textContent = open ? '접기' : '자세히 보기';
+      });
+    });
+
+    // 이미지 확대 (Esc / 바깥 클릭 / ✕ 로 닫기)
+    const lightbox = document.getElementById('lightbox');
+    document.querySelector('[data-zoom]').addEventListener('click', () => lightbox.showModal());
+    lightbox.addEventListener('click', () => lightbox.close());
 
     // 스크롤 등장 효과
     const io = new IntersectionObserver((entries) => {
